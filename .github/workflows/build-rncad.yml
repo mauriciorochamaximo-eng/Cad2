@@ -25,7 +25,7 @@ jobs:
           gradle-version: '8.9'
       - name: Extrair projeto Android
         run: |
-          unzip -o RN_CAD_Android_v0.4.zip -d android
+          unzip -o RN_CAD_Android_v0.5.zip -d android
           test -s android/app/src/main/assets/index.html
           test -f android/app/build.gradle
       - name: Compilar APK
@@ -34,11 +34,11 @@ jobs:
       - name: Verificar APK
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/RN-CAD-v0.4.apk
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/RN-CAD-v0.4.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/RN-CAD-v0.5.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/RN-CAD-v0.5.apk
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
-          name: RN-CAD-v0.4-APK
-          path: dist/RN-CAD-v0.4.apk
+          name: RN-CAD-v0.5-APK
+          path: dist/RN-CAD-v0.5.apk
           if-no-files-found: error
