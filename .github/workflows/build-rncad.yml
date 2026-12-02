@@ -13,29 +13,36 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-35 build-tools;34.0.0'
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
       - name: Extrair projeto Android
         run: |
           unzip -o RN_CAD_Android_v0.5.zip -d android
           test -s android/app/src/main/assets/index.html
           test -f android/app/build.gradle
+
       - name: Compilar APK
         working-directory: android
         run: gradle :app:assembleDebug --no-daemon --stacktrace
+
       - name: Verificar APK
         run: |
           mkdir -p dist
           cp android/app/build/outputs/apk/debug/app-debug.apk dist/RN-CAD-v0.5.apk
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/RN-CAD-v0.5.apk
+
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
